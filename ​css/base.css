@@ -1,0 +1,46 @@
+:root {
+  --merah: #d92b2b;
+  --merah-gelap: #b31e1e;
+  --emas: #f5b700;
+  --emas-lembut: #fff8e1;
+  --putih: #ffffff;
+  --latar: #f5f6f8;
+  --arang: #1f2933;
+  --abu-teks: #616e7c;
+  --garis: #e4e7eb;
+  --hijau-wa: #16a34a;
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: #e9ecf0;
+  color: var(--arang);
+  line-height: 1.45;
+}
+
+.app-shell {
+  max-width: 480px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background-color: var(--latar);
+  padding-bottom: 76px;
+  position: relative;
+  box-shadow: 0 0 24px rgba(0, 0, 0, 0.06);
+}
+
+.hidden {
+  display: none !important;
+}
+
+button, input, textarea {
+  font-family: inherit;
+}
