@@ -1,0 +1,468 @@
+/* Banner */
+.banner-section {
+  margin-bottom: 16px;
+}
+
+.banner-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  gap: 10px;
+  scrollbar-width: none;
+}
+
+.banner-track::-webkit-scrollbar {
+  display: none;
+}
+
+.banner-card {
+  min-width: 100%;
+  scroll-snap-align: start;
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  color: var(--putih);
+}
+
+.banner-card.merah {
+  background: linear-gradient(135deg, var(--merah), #991b1b);
+}
+
+.banner-card.emas {
+  background: linear-gradient(135deg, #d97706, #b45309);
+}
+
+.banner-badge {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.22);
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 99px;
+  margin-bottom: 6px;
+}
+
+.banner-card h3 {
+  font-size: 1.05rem;
+  margin-bottom: 4px;
+}
+
+.banner-card p {
+  font-size: 0.78rem;
+  opacity: 0.92;
+}
+
+/* Section & Kategori */
+.section-block {
+  margin-bottom: 18px;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.section-head h2 {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.link-btn {
+  border: none;
+  background: none;
+  color: var(--merah);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.count-label {
+  font-size: 0.75rem;
+  color: var(--abu-teks);
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.category-card {
+  background: var(--putih);
+  border: 1px solid var(--garis);
+  border-radius: var(--radius-md);
+  padding: 10px 6px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.category-card.active {
+  border-color: var(--merah);
+  background-color: #fef2f2;
+}
+
+.category-icon {
+  font-size: 1.35rem;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.category-name {
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+/* Request Bar */
+.request-bar {
+  background: var(--putih);
+  border: 1px dashed #cbd5e1;
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.request-bar strong {
+  font-size: 0.8rem;
+  display: block;
+}
+
+.request-bar p {
+  font-size: 0.72rem;
+  color: var(--abu-teks);
+}
+
+.btn-outline-sm {
+  border: 1px solid var(--merah);
+  background: #fef2f2;
+  color: var(--merah);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* Kartu Produk */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.product-card {
+  background: var(--putih);
+  border: 1px solid var(--garis);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-img-wrap {
+  position: relative;
+  width: 100%;
+  height: 130px;
+  background-color: #f9fafb;
+}
+
+.product-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.discount-tag {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background: var(--merah);
+  color: var(--putih);
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.product-body {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.product-source {
+  font-size: 0.68rem;
+  color: var(--abu-teks);
+  margin-bottom: 2px;
+}
+
+.product-title {
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.price-wrap {
+  margin-top: auto;
+  margin-bottom: 8px;
+}
+
+.price-strike {
+  font-size: 0.7rem;
+  color: var(--abu-teks);
+  text-decoration: line-through;
+  display: block;
+}
+
+.price-now {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--merah);
+}
+
+.btn-add-cart {
+  width: 100%;
+  padding: 7px;
+  border: 1px solid var(--merah);
+  background: var(--putih);
+  color: var(--merah);
+  font-size: 0.78rem;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.qty-control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid var(--merah);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.qty-control button {
+  border: none;
+  background: var(--merah);
+  color: var(--putih);
+  width: 30px;
+  height: 28px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.qty-control span {
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+/* Info View */
+.info-card {
+  background: var(--putih);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  border: 1px solid var(--garis);
+}
+
+.info-card h3 {
+  margin-bottom: 10px;
+  font-size: 1rem;
+}
+
+.info-list {
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.82rem;
+}
+
+/* Modal Keranjang */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  z-index: 40;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.modal-sheet {
+  background: var(--putih);
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  border-radius: 20px 20px 0 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-header {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--garis);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.icon-close {
+  border: none;
+  background: var(--latar);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.modal-body {
+  padding: 14px 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cart-item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--garis);
+  gap: 8px;
+}
+
+.cart-item-info strong {
+  font-size: 0.82rem;
+  display: block;
+}
+
+.cart-item-info span {
+  font-size: 0.75rem;
+  color: var(--abu-teks);
+}
+
+.external-link-box, .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.external-link-box label, .form-group label {
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.external-row {
+  display: flex;
+  gap: 6px;
+}
+
+input[type="text"], input[type="url"], textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--garis);
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+}
+
+.btn-secondary-sm {
+  border: none;
+  background: var(--arang);
+  color: var(--putih);
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.zone-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.zone-card {
+  border: 1px solid var(--garis);
+  border-radius: var(--radius-sm);
+  padding: 8px;
+  cursor: pointer;
+  background: var(--putih);
+  text-align: left;
+}
+
+.zone-card.active {
+  border-color: var(--merah);
+  background: #fef2f2;
+}
+
+.zone-card strong {
+  display: block;
+  font-size: 0.78rem;
+}
+
+.zone-card span {
+  font-size: 0.7rem;
+  color: var(--abu-teks);
+}
+
+.summary-box {
+  background: var(--latar);
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+}
+
+.summary-row.total {
+  font-weight: 800;
+  font-size: 0.92rem;
+  color: var(--merah);
+  border-top: 1px solid var(--garis);
+  padding-top: 6px;
+  margin-top: 4px;
+}
+
+.prepaid-notice {
+  background: var(--emas-lembut);
+  border: 1px solid #fde68a;
+  color: #78350f;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 0.74rem;
+}
+
+.modal-footer {
+  padding: 12px 16px;
+  border-top: 1px solid var(--garis);
+}
+
+.btn-wa-checkout {
+  width: 100%;
+  border: none;
+  background: var(--hijau-wa);
+  color: var(--putih);
+  padding: 12px;
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
