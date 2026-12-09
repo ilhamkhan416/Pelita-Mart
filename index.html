@@ -7,9 +7,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/base.css" />
-  <link rel="stylesheet" href="css/layout.css" />
-  <link rel="stylesheet" href="css/components.css" />
+  <style>
+    .hidden { display: none !important; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f5f6f8;
+      color: #1f2933;
+    }
+  </style>
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/components.css" />
 </head>
 <body>
   <div class="app-shell">
@@ -24,23 +34,23 @@
       </div>
 
       <nav class="folder-tabs" id="folder-tabs">
-        <button class="folder-tab active" data-tab="all">Semua Ritel</button>
-        <button class="folder-tab" data-tab="frozen">Fresh & Frozen</button>
-        <button class="folder-tab" data-tab="info">Aturan Beli</button>
+        <button type="button" class="folder-tab active" data-tab="all">Semua Ritel</button>
+        <button type="button" class="folder-tab" data-tab="frozen">Fresh & Frozen</button>
+        <button type="button" class="folder-tab" data-tab="info">Aturan Beli</button>
       </nav>
 
       <div class="search-wrap">
         <div class="search-box">
           <span class="search-icon">🔍</span>
           <input type="text" id="search-input" placeholder="Cari produk Indomaret, Alfamart, Frozen..." />
-          <button id="clear-search" class="clear-btn hidden" aria-label="Hapus pencarian">✕</button>
+          <button type="button" id="clear-search" class="clear-btn hidden" aria-label="Hapus pencarian">✕</button>
         </div>
       </div>
 
       <div class="service-strip" id="service-strip"></div>
     </header>
 
-    <!-- Konten Utama -->
+    <!-- Konten Utama Katalog -->
     <main class="main-content" id="catalog-view">
       <!-- Banner Slider -->
       <section class="banner-section">
@@ -52,7 +62,7 @@
       <section class="section-block">
         <div class="section-head">
           <h2>Kategori Belanja</h2>
-          <button class="link-btn" id="reset-filter-btn">Lihat Semua</button>
+          <button type="button" class="link-btn" id="reset-filter-btn">Lihat Semua</button>
         </div>
         <div class="category-grid" id="category-grid"></div>
       </section>
@@ -63,7 +73,7 @@
           <strong>Barang belum ada di katalog?</strong>
           <p>Tempel link produk Indomaret / Alfamart / Frozen ke pesanan WA.</p>
         </div>
-        <button class="btn-outline-sm" id="open-custom-link-btn">+ Titip Link</button>
+        <button type="button" class="btn-outline-sm" id="open-custom-link-btn">+ Titip Link</button>
       </section>
 
       <!-- Daftar Produk -->
@@ -92,19 +102,19 @@
 
     <!-- Bottom Navigation -->
     <nav class="bottom-nav">
-      <button class="nav-item active" data-nav="all">
+      <button type="button" class="nav-item active" data-nav="all">
         <span class="nav-icon">🏪</span>
         <span>Katalog</span>
       </button>
-      <button class="nav-item" data-nav="frozen">
+      <button type="button" class="nav-item" data-nav="frozen">
         <span class="nav-icon">❄️</span>
         <span>Frozen</span>
       </button>
-      <button class="nav-item" data-nav="info">
+      <button type="button" class="nav-item" data-nav="info">
         <span class="nav-icon">📋</span>
         <span>Aturan</span>
       </button>
-      <button class="nav-item" id="open-cart-nav">
+      <button type="button" class="nav-item" id="open-cart-nav">
         <span class="nav-icon">🛒</span>
         <span>Keranjang</span>
         <span class="cart-badge hidden" id="nav-cart-badge">0</span>
@@ -117,7 +127,7 @@
     <div class="modal-sheet">
       <div class="modal-header">
         <h3>Keranjang Belanja</h3>
-        <button class="icon-close" id="close-cart-btn">✕</button>
+        <button type="button" class="icon-close" id="close-cart-btn">✕</button>
       </div>
 
       <div class="modal-body">
@@ -157,16 +167,16 @@
       </div>
 
       <div class="modal-footer">
-        <button class="btn-wa-checkout" id="checkout-wa-btn">Pesan Sekarang via WhatsApp</button>
+        <button type="button" class="btn-wa-checkout" id="checkout-wa-btn">Pesan Sekarang via WhatsApp</button>
       </div>
     </div>
   </div>
 
   <!-- Urutan Script Modular -->
-  <script src="data/config.js"></script>
-  <script src="data/produk.js"></script>
-  <script src="js/cart.js"></script>
-  <script src="js/render.js"></script>
-  <script src="js/app.js"></script>
+  <script src="./data/config.js"></script>
+  <script src="./data/produk.js"></script>
+  <script src="./js/cart.js"></script>
+  <script src="./js/render.js"></script>
+  <script src="./js/app.js"></script>
 </body>
 </html>
