@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pelita Mart — Ritel Harian, Fresh & Frozen Mataram</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Folder Header -->
+    <header class="top-header">
+      <div class="brand-bar">
+        <div class="brand-title">
+          <span class="brand-dot"></span>
+          <span id="store-name">Pelita Mart</span>
+        </div>
+        <span class="status-badge">Buka • Siap Antar</span>
+      </div>
+
+      <nav class="folder-tabs" id="folder-tabs">
+        <button class="folder-tab active" data-tab="all">Semua Ritel</button>
+        <button class="folder-tab" data-tab="frozen">Fresh & Frozen</button>
+        <button class="folder-tab" data-tab="info">Aturan Beli</button>
+      </nav>
+
+      <div class="search-wrap">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="search-input" placeholder="Cari produk Indomaret, Alfamart, Frozen..." />
+          <button id="clear-search" class="clear-btn hidden" aria-label="Hapus pencarian">✕</button>
+        </div>
+      </div>
+
+      <div class="service-strip" id="service-strip"></div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="main-content" id="catalog-view">
+      <!-- Banner Slider -->
+      <section class="banner-section">
+        <div class="banner-track" id="banner-track"></div>
+        <div class="banner-dots" id="banner-dots"></div>
+      </section>
+
+      <!-- Kategori Belanja -->
+      <section class="section-block">
+        <div class="section-head">
+          <h2>Kategori Belanja</h2>
+          <button class="link-btn" id="reset-filter-btn">Lihat Semua</button>
+        </div>
+        <div class="category-grid" id="category-grid"></div>
+      </section>
+
+      <!-- Request via Link Eksternal -->
+      <section class="request-bar">
+        <div>
+          <strong>Barang belum ada di katalog?</strong>
+          <p>Tempel link produk Indomaret / Alfamart / Frozen ke pesanan WA.</p>
+        </div>
+        <button class="btn-outline-sm" id="open-custom-link-btn">+ Titip Link</button>
+      </section>
+
+      <!-- Daftar Produk -->
+      <section class="section-block">
+        <div class="section-head">
+          <h2 id="product-section-title">Semua Produk Ritel</h2>
+          <span class="count-label" id="product-count">0 item</span>
+        </div>
+        <div class="product-grid" id="product-grid"></div>
+      </section>
+    </main>
+
+    <!-- Tab Aturan Beli -->
+    <section class="main-content hidden" id="info-view">
+      <div class="info-card">
+        <h3>Aturan Belanja Pelita Mart</h3>
+        <ul class="info-list">
+          <li><strong>Tanpa Buat Akun:</strong> Cukup pilih barang dan kirim pesanan ke WhatsApp Business.</li>
+          <li><strong>Pembayaran di Awal:</strong> Setelah admin mengonfirmasi ketersediaan stok & total akhir, pembayaran dilakukan di awal sebelum barang dibelanjakan dan dikirim.</li>
+          <li><strong>Daerah Mataram:</strong> FREE ONGKIR • Estimasi tiba ±1 jam setelah pembayaran terkonfirmasi.</li>
+          <li><strong>Luar Mataram:</strong> Ongkir Rp 10.000 • Estimasi tiba ±3 jam setelah pembayaran terkonfirmasi.</li>
+          <li><strong>Jaminan Suhu Dingin:</strong> Produk frozen & fresh dikirim menggunakan tas thermal + es batu.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-nav="all">
+        <span class="nav-icon">🏪</span>
+        <span>Katalog</span>
+      </button>
+      <button class="nav-item" data-nav="frozen">
+        <span class="nav-icon">❄️</span>
+        <span>Frozen</span>
+      </button>
+      <button class="nav-item" data-nav="info">
+        <span class="nav-icon">📋</span>
+        <span>Aturan</span>
+      </button>
+      <button class="nav-item" id="open-cart-nav">
+        <span class="nav-icon">🛒</span>
+        <span>Keranjang</span>
+        <span class="cart-badge hidden" id="nav-cart-badge">0</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Modal / Drawer Keranjang & Checkout -->
+  <div class="modal-backdrop hidden" id="cart-modal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3>Keranjang Belanja</h3>
+        <button class="icon-close" id="close-cart-btn">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div id="cart-items-container"></div>
+
+        <!-- Tambah Barang dari Link Eksternal -->
+        <div class="external-link-box">
+          <label for="external-product-link">Link Produk Tambahan (Opsional — Indomaret/Alfamart/dll)</label>
+          <div class="external-row">
+            <input type="url" id="external-product-link" placeholder="https://www.klikindomaret.com/product/..." />
+            <button type="button" class="btn-secondary-sm" id="add-link-item-btn">Tambah</button>
+          </div>
+        </div>
+
+        <!-- Pilih Area Pengiriman -->
+        <div class="form-group">
+          <label>Area Pengiriman</label>
+          <div class="zone-options" id="zone-options"></div>
+        </div>
+
+        <!-- Data Ringkas Tanpa Akun -->
+        <div class="form-group">
+          <label for="buyer-name">Nama Penerima</label>
+          <input type="text" id="buyer-name" placeholder="Contoh: Budi" />
+        </div>
+        <div class="form-group">
+          <label for="buyer-address">Alamat / Patokan / Catatan</label>
+          <textarea id="buyer-address" rows="2" placeholder="Contoh: Jl. Pejanggik No. 12, depan apotek"></textarea>
+        </div>
+
+        <!-- Ringkasan Harga -->
+        <div class="summary-box" id="cart-summary"></div>
+
+        <div class="prepaid-notice">
+          ⚠️ <strong>Pembayaran di Awal:</strong> Admin akan mengecek stok terlebih dahulu di WhatsApp sebelum mengirimkan rekening/QRIS pembayaran.
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-wa-checkout" id="checkout-wa-btn">Pesan Sekarang via WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Urutan Script Modular -->
+  <script src="data/config.js"></script>
+  <script src="data/produk.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
